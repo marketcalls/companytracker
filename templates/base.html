@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CompanyTracker{% endblock %}</title>
+
+    <!-- Tailwind CSS + DaisyUI -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.4.19/dist/full.min.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js for interactivity -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"></script>
+
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        .brand-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <div class="navbar bg-white shadow-sm border-b">
+        <div class="container mx-auto">
+            <div class="flex-1">
+                <a href="/" class="text-2xl font-bold">
+                    <span class="text-gray-800">company</span><span class="text-purple-600">tracker</span>
+                </a>
+            </div>
+            <div class="flex-none gap-2">
+                <a href="/" class="btn btn-ghost">Home</a>
+                <a href="/result-calendar" class="btn btn-ghost">Result Calendar</a>
+                <a href="/corporate-actions" class="btn btn-ghost">Corporate Actions</a>
+                <a href="/gainers" class="btn btn-ghost">Top Gainers</a>
+                <a href="/losers" class="btn btn-ghost">Top Losers</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer footer-center p-10 bg-white text-base-content border-t mt-20">
+        <aside>
+            <p class="font-semibold text-lg">CompanyTracker</p>
+            <p class="text-sm text-gray-500">BSE Stock Analysis & Screening Tool</p>
+            <p class="text-xs text-gray-400 mt-2">Powered by BSE India Data</p>
+        </aside>
+    </footer>
+</body>
+</html>

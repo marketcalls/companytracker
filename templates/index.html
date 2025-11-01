@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}CompanyTracker - Stock Analysis Tool{% endblock %}
+
+{% block content %}
+<div class="hero min-h-[70vh] bg-gradient-to-br from-purple-50 to-blue-50">
+    <div class="hero-content text-center">
+        <div class="max-w-2xl">
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">
+                <span class="text-gray-700">company</span><span class="text-purple-600">tracker</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-8">
+                Stock analysis and screening tool for investors in India.
+            </p>
+
+            <!-- Search Form -->
+            <form action="/search" method="post" class="w-full max-w-xl mx-auto">
+                <div class="form-control">
+                    <div class="input-group flex shadow-lg">
+                        <input
+                            type="text"
+                            name="company"
+                            placeholder="Search for a company"
+                            class="input input-lg input-bordered w-full text-lg focus:outline-none focus:ring-2 focus:ring-purple-400"
+                            required
+                            autocomplete="off"
+                        />
+                        <button type="submit" class="btn btn-lg btn-primary bg-purple-600 hover:bg-purple-700 border-none">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Quick Company Chips -->
+            <div class="mt-8">
+                <p class="text-sm text-gray-500 mb-3">Or analyse:</p>
+                <div class="flex flex-wrap gap-2 justify-center">
+                    <a href="/company/reliance" class="badge badge-lg badge-outline hover:badge-primary cursor-pointer">Reliance</a>
+                    <a href="/company/tcs" class="badge badge-lg badge-outline hover:badge-primary cursor-pointer">TCS</a>
+                    <a href="/company/infosys" class="badge badge-lg badge-outline hover:badge-primary cursor-pointer">Infosys</a>
+                    <a href="/company/hdfc bank" class="badge badge-lg badge-outline hover:badge-primary cursor-pointer">HDFC Bank</a>
+                    <a href="/company/wipro" class="badge badge-lg badge-outline hover:badge-primary cursor-pointer">Wipro</a>
+                    <a href="/company/itc" class="badge badge-lg badge-outline hover:badge-primary cursor-pointer">ITC</a>
+                    <a href="/company/sbi" class="badge badge-lg badge-outline hover:badge-primary cursor-pointer">SBI</a>
+                </div>
+                <p class="text-xs text-gray-400 mt-3">
+                    💡 Tip: Search by name (Reliance, TCS) or BSE code (500325, 532540)
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container mx-auto px-4 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="card bg-white shadow-md">
+            <div class="card-body">
+                <h2 class="card-title text-purple-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    Live Quotes
+                </h2>
+                <p class="text-gray-600">Real-time OHLC data from BSE India for comprehensive market analysis.</p>
+            </div>
+        </div>
+
+        <div class="card bg-white shadow-md">
+            <div class="card-body">
+                <h2 class="card-title text-purple-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Result Calendar
+                </h2>
+                <p class="text-gray-600">Track upcoming earnings and quarterly results for better planning.</p>
+            </div>
+        </div>
+
+        <div class="card bg-white shadow-md">
+            <div class="card-body">
+                <h2 class="card-title text-purple-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                    </svg>
+                    Corporate Actions
+                </h2>
+                <p class="text-gray-600">Monitor dividends, splits, bonuses, and other corporate events.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
